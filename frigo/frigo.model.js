@@ -1,0 +1,19 @@
+import getMongoDbCollection from '../helpers/db.js';
+
+let collectionFrigo = null;
+
+export async function getAll() {
+
+    const collection = await getMongoDbCollection(collectionFrigo, 'frigos');
+    const docs = await collection.find({}).toArray();
+
+    return (docs);
+}
+
+export async function get(id) {
+
+    const collection = await getMongoDbCollection(collectionFrigo, 'frigos');
+    const docs = await collection.find({ nodeDeviceId: id }).toArray();
+
+    return (docs);
+}
