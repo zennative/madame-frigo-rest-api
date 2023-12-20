@@ -1,4 +1,4 @@
-import getMongoDbCollection from '../helpers/db.js';
+import { getMongoDbCollection } from '../helpers/db.js';
 
 let collectionUplink = null;
 

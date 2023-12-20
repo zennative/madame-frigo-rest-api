@@ -1,7 +1,7 @@
-import { MongoClient } from 'mongodb';
+import { MongoClient, ObjectId } from 'mongodb';
 
-async function getMongoDbCollection(collection, collectionName) {
-  
+export const getMongoDbCollection = async (collection, collectionName) => {
+
   if (collection) return collection;
 
   const client = new MongoClient(process.env.MONGODB_CONNECTION_URI);
@@ -12,4 +12,4 @@ async function getMongoDbCollection(collection, collectionName) {
   return collection;
 }
 
-export default getMongoDbCollection;
+export const getObjectId = (id) => new ObjectId(id);
